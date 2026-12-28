@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>VapeGuard Verification</title>
+    <title>Absensi Karyawan - VapeGuard</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -55,30 +55,37 @@
         <section class="card camera-card">
           <div class="section-heading">
             <div>
-              <p class="eyebrow accent">Verifikasi Usia</p>
-              <h2>Pemeriksaan Wajah</h2>
+              <p class="eyebrow accent">Absensi Karyawan</p>
+              <h2>Absensi Wajah</h2>
             </div>
           </div>
 
           <div class="camera-stage">
             <video id="video" autoplay playsinline muted></video>
             <div class="camera-overlay"></div>
+            <div class="face-target" aria-hidden="true"><span>POSISIKAN WAJAH DI SINI</span></div>
+            <div id="faceLockBox" class="face-lock-box" data-state="searching" hidden aria-hidden="true"></div>
+            <div id="faceOverlay" class="age-overlay" aria-live="polite">
+              Aktifkan kamera untuk mengenali wajah
+            </div>
           </div>
 
           <div class="button-row">
             <button id="startCameraBtn" type="button" class="primary-btn">Buka Kamera</button>
-            <button id="checkAgeBtn" type="button" class="secondary-btn">Deteksi Umur</button>
           </div>
 
           <div id="cameraStatus" class="status-note">Kamera belum aktif.</div>
-          <div id="ageResult" class="result-box neutral">
-            Silakan aktifkan kamera dan pastikan wajah terlihat jelas di layar.
+          <div id="attendanceResult" class="result-box neutral" aria-live="polite">
+            Absensi tercatat otomatis saat wajah terkunci. Wajah pertama dicatat masuk; untuk absen pulang, menjauh dari kamera lalu deteksi wajah kembali.
+          </div>
+          <div class="status-note">
+            Foto kamera diproses di browser. Hanya template fitur wajah yang dikirim untuk pencocokan; sistem menyimpan template tersebut, bukan foto.
           </div>
         </section>
       </main>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.13/dist/face-api.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/dist/face-api.min.js"></script>
     <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
   </body>
 </html>

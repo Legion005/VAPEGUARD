@@ -64,7 +64,7 @@
           <div class="section-heading">
             <div>
               <p class="eyebrow accent">Riwayat</p>
-              <h2>Log Verifikasi</h2>
+              <h2>Riwayat Absensi</h2>
             </div>
           </div>
 
@@ -72,13 +72,70 @@
             <table>
               <thead>
                 <tr>
-                  <th>Serial</th>
-                  <th>Umur</th>
+                  <th>ID Karyawan</th>
+                  <th>Nama</th>
                   <th>Status</th>
                   <th>Waktu</th>
                 </tr>
               </thead>
               <tbody id="adminLogsTable"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow accent">Pendaftaran Karyawan</p>
+              <h2>Daftarkan Wajah</h2>
+            </div>
+          </div>
+
+          <form id="employeeForm" class="stacked-form">
+            <div class="form-grid">
+              <div>
+                <label for="employeeId">ID Karyawan</label>
+                <input id="employeeId" type="text" maxlength="30" required />
+              </div>
+              <div>
+                <label for="employeeName">Nama Karyawan</label>
+                <input id="employeeName" type="text" maxlength="80" required />
+              </div>
+            </div>
+            <div class="consent-field">
+              <input id="employeeConsent" type="checkbox" required />
+              <label for="employeeConsent">
+                Karyawan telah diberi informasi dan menyetujui penyimpanan template biometrik wajah untuk absensi.
+              </label>
+            </div>
+
+            <div class="camera-stage enrollment-camera">
+              <video id="enrollVideo" autoplay playsinline muted></video>
+              <div class="camera-overlay"></div>
+              <div class="face-target" aria-hidden="true"><span>POSISIKAN WAJAH DI SINI</span></div>
+              <div id="enrollFaceLockBox" class="face-lock-box" data-state="searching" hidden aria-hidden="true"></div>
+              <div id="enrollFaceOverlay" class="age-overlay">Buka kamera untuk mengambil template wajah</div>
+            </div>
+
+            <div class="button-row">
+              <button id="startEnrollmentCameraBtn" type="button" class="secondary-btn">Buka Kamera Pendaftaran</button>
+              <button id="employeeSubmitBtn" type="submit" class="primary-btn">Daftarkan Wajah</button>
+            </div>
+          </form>
+
+          <div id="employeeMessage" class="result-box neutral" aria-live="polite">
+            Pastikan hanya satu wajah terlihat saat pendaftaran. Sistem menyimpan template biometrik, bukan foto.
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID Karyawan</th>
+                  <th>Nama Karyawan</th>
+                </tr>
+              </thead>
+              <tbody id="employeeTableBody"></tbody>
             </table>
           </div>
         </section>
@@ -108,6 +165,7 @@
       </section>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/dist/face-api.min.js"></script>
     <script src="{{ url_for('static', filename='js/admin.js') }}" defer></script>
   </body>
 </html>

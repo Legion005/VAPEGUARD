@@ -157,6 +157,25 @@ textarea::placeholder {
   color: rgba(155, 180, 199, 0.7);
 }
 
+.consent-field {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.consent-field input {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin: 3px 0 0;
+  padding: 0;
+}
+
+.consent-field label {
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
 button {
   border: none;
   border-radius: 14px;
@@ -223,7 +242,8 @@ button:hover {
   border: 1px solid rgba(103, 232, 249, 0.2);
 }
 
-#video {
+#video,
+#enrollVideo {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -239,8 +259,7 @@ button:hover {
   pointer-events: none;
 }
 
-.camera-overlay::before,
-.camera-overlay::after {
+.camera-overlay::before {
   content: "";
   position: absolute;
   inset: 16px;
@@ -248,10 +267,76 @@ button:hover {
   border-radius: 18px;
 }
 
-.camera-overlay::after {
-  inset: 30% 28%;
-  border-color: rgba(139, 92, 246, 0.45);
-  border-radius: 50%;
+.enrollment-camera {
+  aspect-ratio: 16 / 9;
+}
+
+.face-target {
+  position: absolute;
+  z-index: 1;
+  inset: 9% 20%;
+  border: 1px dashed rgba(103, 232, 249, 0.8);
+  border-radius: 18px;
+  pointer-events: none;
+}
+
+.face-target span {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 3px 8px;
+  border-radius: 8px;
+  background: rgba(3, 11, 18, 0.85);
+  color: var(--primary);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.face-lock-box {
+  position: absolute;
+  z-index: 2;
+  border: 2px solid var(--warning);
+  border-radius: 12px;
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.55);
+  pointer-events: none;
+  transition: left 100ms linear, top 100ms linear, width 100ms linear, height 100ms linear, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.face-lock-box[data-state="locked"] {
+  border-color: var(--success);
+  box-shadow: 0 0 22px rgba(52, 211, 153, 0.8);
+}
+
+.face-lock-box[data-state="outside"] {
+  border-color: var(--danger);
+  box-shadow: 0 0 18px rgba(248, 113, 113, 0.6);
+}
+
+.face-lock-box[hidden] {
+  display: none;
+}
+
+.age-overlay {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  max-width: calc(100% - 32px);
+  padding: 10px 18px;
+  border: 1px solid rgba(103, 232, 249, 0.55);
+  border-radius: 14px;
+  background: rgba(3, 11, 18, 0.82);
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  white-space: pre-line;
+  pointer-events: none;
 }
 
 .button-row {

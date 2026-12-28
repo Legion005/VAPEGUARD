@@ -3,10 +3,13 @@ import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 
+import 'admin_dashboard.dart';
+
 const _background = Color(0xFF07111F);
 const _panel = Color(0xFF0F1F2E);
 const _cyan = Color(0xFF67E8F9);
 const _muted = Color(0xFF9BB4C7);
+const _permanentRedirectStatusCode = 308;
 
 void main() {
   runApp(const VapeGuardApp());
@@ -71,7 +74,10 @@ class LoginPage extends StatefulWidget {
 class _LoginPageState extends State<LoginPage> {
   final _formKey = GlobalKey<FormState>();
   final _serverController = TextEditingController(
-    text: const String.fromEnvironment('API_BASE_URL'),
+    text: const String.fromEnvironment(
+      'API_BASE_URL',
+      defaultValue: 'https://vapeguard.vercel.app',
+    ),
   );
   final _usernameController = TextEditingController();
   final _passwordController = TextEditingController();
@@ -137,7 +143,10 @@ class _LoginPageState extends State<LoginPage> {
       final cookies = response.cookies;
       await response.drain<void>();
 
-      if (response.statusCode != HttpStatus.found || location == null) {
+      final isLoginRedirect =
+          response.statusCode == HttpStatus.found ||
+          response.statusCode == _permanentRedirectStatusCode;
+      if (!isLoginRedirect || location == null) {
         _showFeedback(
           response.statusCode == HttpStatus.ok
               ? 'Username atau password salah.'
@@ -176,7 +185,28 @@ class _LoginPageState extends State<LoginPage> {
         return;
       }
 
-      _showFeedback('Login berhasil. Sesi admin aktif.', success: true);
+      final sessionCookie = cookies
+          .map((cookie) => '${cookie.name}=${cookie.value}')
+          .join('; ');
+      if (!mounted) return;
+      _passwordController.clear();
+      _feedback = null;
+      final navigator = Navigator.of(context);
+      await navigator.pushReplacement(
+        MaterialPageRoute<void>(
+          builder: (_) => AdminDashboard(
+            serverUri: serverUri,
+            sessionCookie: sessionCookie,
+            username: _usernameController.text.trim(),
+            onLogout: () {
+              navigator.pushAndRemoveUntil(
+                MaterialPageRoute<void>(builder: (_) => const LoginPage()),
+                (_) => false,
+              );
+            },
+          ),
+        ),
+      );
     } on TimeoutException {
       _showFeedback(
         'Koneksi ke server terlalu lama. Periksa URL dan koneksi Anda.',
